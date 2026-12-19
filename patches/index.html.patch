@@ -1,0 +1,6 @@
+--- a/Contents/Resources/app/index.html
++++ b/Contents/Resources/app/index.html
+@@ -93,2 +93,3 @@
+ </script>
++<script src="./dist/fnkey-toggle.js"></script>
+ <script type="text/javascript">

@@ -1,0 +1,12 @@
+#!/bin/bash
+# Dukharo Driver 修改版安装后处理
+APP="/Applications/Dukharo Driver.app"
+
+# 结束可能仍在运行的旧版驱动与辅助程序，避免继续占用旧进程
+/usr/bin/pkill -f "/Applications/Dukharo Driver.app/Contents/MacOS/Dukharo Driver" 2>/dev/null || true
+/usr/bin/pkill -f "/Library/Application Support/Dukharo Driver/iot_driver_v217" 2>/dev/null || true
+
+# 清除下载隔离属性，让 ad-hoc 签名应用可以直接启动
+/usr/bin/xattr -dr com.apple.quarantine "$APP" 2>/dev/null || true
+/usr/bin/xattr -cr "$APP" 2>/dev/null || true
+exit 0
