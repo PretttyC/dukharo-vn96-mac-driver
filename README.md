@@ -32,11 +32,11 @@
 
 - `Dukharo-Driver-Modified-1.0.1.pkg` — 推荐，安装到 `/Applications`，安装后自动结束旧驱动进程并清理隔离属性；
 - `Dukharo-Driver-Modified-1.0.1.dmg` — 拖拽安装，内含应用、Applications 链接和安装说明；
-- `安装说明.txt` — 详细安装、使用、校验与回滚说明。
+- `INSTALL-zh-CN.txt` — 详细安装、使用、校验与回滚说明。
 
 ### 首次打开提示「无法验证开发者」
 
-本安装包为 ad-hoc 签名、未经 Apple 公证。首次打开如被 macOS 拦截，请前往 **系统设置 → 隐私与安全性**，在底部点击 **仍要打开**；或者右键点击安装包/应用选择 **打开**。详细步骤见 [安装说明.txt](./安装说明.txt)。
+本安装包为 ad-hoc 签名、未经 Apple 公证。首次打开如被 macOS 拦截，请前往 **系统设置 → 隐私与安全性**，在底部点击 **仍要打开**；或者右键点击安装包/应用选择 **打开**。详细步骤见 [INSTALL-zh-CN.txt](./INSTALL-zh-CN.txt)。
 
 ### 系统要求
 
@@ -66,7 +66,7 @@
 - [`installer/postinstall`](./installer/postinstall) — pkg 安装后处理脚本；
 - [`installer/entitlements.plist`](./installer/entitlements.plist) — 重签应用时使用的 entitlements；
 - [`screenshots/`](./screenshots) — 修改版界面截图；
-- [`安装说明.txt`](./安装说明.txt) — 安装说明；
+- [`INSTALL-zh-CN.txt`](./INSTALL-zh-CN.txt) — 安装说明；
 - [`SHA256SUMS.txt`](./SHA256SUMS.txt) — 安装包与说明文件的 SHA-256 校验值。
 
 ## 卸载与回滚
