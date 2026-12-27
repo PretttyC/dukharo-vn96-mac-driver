@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>杜卡洛 VN96 三模机械键盘 · 使用说明书（中文摘要）</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --text: #1b1f27;
+    --muted: #667085;
+    --border: #e3e7ee;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --kbd-bg: #ffffff;
+    --kbd-border: #c4ccd8;
+    --kbd-shadow: #9aa5b5;
+    --th-bg: #f6f8fb;
+    --code-bg: #eef2f7;
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1116;
+      --card: #161a22;
+      --text: #e7eaf0;
+      --muted: #98a2b3;
+      --border: #262d3a;
+      --accent: #6aa6ff;
+      --accent-soft: #1a2638;
+      --kbd-bg: #202634;
+      --kbd-border: #414b5f;
+      --kbd-shadow: #0a0d12;
+      --th-bg: #1b212c;
+      --code-bg: #1d2330;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    line-height: 1.68;
+    color: var(--text);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 18px 72px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 30px 28px 26px;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  .hero .eyebrow {
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  }
+  .hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.3; }
+  .hero p.lead { margin: 0; color: var(--muted); font-size: 15px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .badge {
+    font-size: 12.5px; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 600;
+    border: 1px solid transparent;
+  }
+
+  /* ---------- Nav ---------- */
+  nav.toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+  nav.toc a {
+    font-size: 13.5px; padding: 6px 12px; border-radius: 999px;
+    background: var(--card); border: 1px solid var(--border); color: var(--text);
+  }
+  nav.toc a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* ---------- Cards ---------- */
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+  section.card > h2 {
+    display: flex; align-items: center; gap: 10px;
+    margin: 0 0 14px; font-size: 19px;
+  }
+  section.card > h2 .ico {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--accent-soft); color: var(--accent); font-size: 16px; flex: none;
+  }
+  h3.sub { margin: 18px 0 8px; font-size: 15.5px; }
+  h3.sub:first-of-type { margin-top: 4px; }
+  p { margin: 8px 0; }
+  .muted { color: var(--muted); font-size: 13.5px; }
+  ul.clean { margin: 8px 0; padding-left: 20px; }
+  ul.clean li { margin: 5px 0; }
+
+  /* ---------- Keycaps ---------- */
+  kbd {
+    display: inline-block;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: .88em; font-weight: 600; line-height: 1.4;
+    padding: 1px 7px; margin: 0 1px;
+    border: 1px solid var(--kbd-border);
+    border-bottom-width: 3px;
+    border-radius: 6px;
+    background: var(--kbd-bg);
+    color: var(--text);
+    white-space: nowrap;
+    vertical-align: baseline;
+  }
+  .combo { white-space: nowrap; }
+  .plus { color: var(--muted); font-weight: 600; margin: 0 1px; }
+
+  /* ---------- Quick grid ---------- */
+  .quick {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 10px;
+  }
+  .quick .item {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; background: var(--th-bg);
+  }
+  .quick .item .what { font-size: 13.5px; color: var(--text); }
+  .quick .item .keys { flex: none; text-align: right; }
+
+  /* ---------- Tables ---------- */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: 0; }
+  thead th { background: var(--th-bg); font-weight: 600; white-space: nowrap; }
+  tbody tr:hover td { background: var(--th-bg); }
+  td.num { font-variant-numeric: tabular-nums; }
+  .nowrap { white-space: nowrap; }
+
+  /* ---------- Callout ---------- */
+  .note {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+  .warn {
+    border-left: 4px solid #d97706;
+    background: rgba(217, 119, 6, .09);
+    padding: 10px 14px;
+    border-radius: 0 10px 10px 0;
+    font-size: 14px;
+    margin: 12px 0;
+  }
+
+  /* ---------- Sources / footer ---------- */
+  .sources { list-style: none; padding: 0; margin: 8px 0 0; }
+  .sources li { padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; word-break: break-all; }
+  .sources li:last-child { border-bottom: 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; line-height: 1.8; }
+  footer code { background: var(--code-bg); padding: 1px 6px; border-radius: 5px; font-size: 12.5px; }
+
+  @media (max-width: 520px) {
+    .hero { padding: 22px 18px 20px; }
+    .hero h1 { font-size: 23px; }
+    section.card { padding: 18px 16px 16px; }
+  }
+  @media print {
+    nav.toc { display: none; }
+    body { background: #fff; }
+    section.card, .hero { box-shadow: none; break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">DUKHARO · User Manual · 中文摘要</div>
+    <h1>杜卡洛 VN96 三模机械键盘 使用说明书</h1>
+    <p class="lead">三模连接（蓝牙 / 2.4G / 有线）、旋钮、RGB 灯效、系统模式与 F1–F12 功能键对照。内容整理自官方随附的英文说明书图片。</p>
+    <div class="badges">
+      <span class="badge">96% 布局 · 96 键</span>
+      <span class="badge">蓝牙 5.0 × 3 台</span>
+      <span class="badge">2.4GHz 无线</span>
+      <span class="badge">USB-C 有线</span>
+      <span class="badge">RGB · 热插拔 · 6000mAh</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="目录">
+    <a href="#quick">常用快捷键速查</a>
+    <a href="#connect">连接方式</a>
+    <a href="#knob">旋钮</a>
+    <a href="#rgb">RGB 灯效</a>
+    <a href="#system">Win / Mac 模式</a>
+    <a href="#indicator">指示灯与开关</a>
+    <a href="#func">F1–F12 功能对照</a>
+    <a href="#spec">规格参数</a>
+    <a href="#driver">与驱动修改版配合</a>
+    <a href="#source">来源说明</a>
+  </nav>
+
+  <!-- ===================== 常用快捷键速查 ===================== -->
+  <section class="card" id="quick">
+    <h2><span class="ico">⚡</span>常用快捷键速查</h2>
+    <div class="quick">
+      <div class="item"><span class="what">蓝牙设备 1 / 2 / 3 切换</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span></div>
+      <div class="item"><span class="what">蓝牙配对（长按 3 秒）</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>1/2/3</kbd></span></div>
+      <div class="item"><span class="what">进入 2.4G 无线模式</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>4</kbd></span></div>
+      <div class="item"><span class="what">2.4G 对码（长按 3 秒）</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>4</kbd></span></div>
+      <div class="item"><span class="what">进入有线模式</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>5</kbd></span></div>
+      <div class="item"><span class="what">切换到 Mac 模式</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>M</kbd></span></div>
+      <div class="item"><span class="what">切换到 Windows 模式</span><span class="keys"><kbd>Fn</kbd><span class="plus">+</span><kbd>W</kbd></span></div>
+      <div class="item"><span class="what">恢复出厂（长按 3 秒）</span><span class="keys"><kbd>L Ctrl</kbd><span class="plus">+</span><kbd>L Alt</kbd><span class="plus">+</span><kbd>Esc</kbd></span></div>
+    </div>
+  </section>
+
+  <!-- ===================== 连接方式 ===================== -->
+  <section class="card" id="connect">
+    <h2><span class="ico">⇄</span>连接方式（三模）</h2>
+
+    <h3 class="sub">蓝牙配对（最多 3 台设备）</h3>
+    <ul class="clean">
+      <li>短按 <span class="combo"><kbd>Fn</kbd><span class="plus">+</span><kbd>1</kbd></span> 或 <kbd>2</kbd> 或 <kbd>3</kbd>，切换到对应的蓝牙设备（共 3 个蓝牙通道）。</li>
+      <li><b>长按</b> <span class="combo"><kbd>Fn</kbd><span class="plus">+</span><kbd>1</kbd></span> / <kbd>2</kbd> / <kbd>3</kbd> <b>3 秒</b>，右下角指示灯开始闪烁 → 进入蓝牙配对；指示灯停止闪烁即配对成功。</li>
+    </ul>
+
+    <h3 class="sub">2.4G 无线配对</h3>
+    <ul class="clean">
+      <li>按 <span class="combo"><kbd>Fn</kbd><span class="plus">+</span><kbd>4</kbd></span> 进入 2.4G 模式，右下角指示灯<b>慢闪</b>。</li>
+      <li><b>长按</b> <span class="combo"><kbd>Fn</kbd><span class="plus">+</span><kbd>4</kbd></span> <b>3 秒</b>，指示灯<b>快闪</b> → 进入对码；指示灯停止闪烁即配对成功。</li>
+    </ul>
+
+    <h3 class="sub">有线模式</h3>
+    <ul class="clean">
+      <li>按 <span class="combo"><kbd>Fn</kbd><span class="plus">+</span><kbd>5</kbd></span> 进入有线模式（通过 USB-C 数据线连接电脑）。</li>
+    </ul>
+  </section>
+
+  <!-- ===================== 旋钮 ===================== -->
+  <section class="card" id="knob">
+    <h2><span class="ico">◉</span>旋钮（Knob）</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44%">操作</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td>顺时针旋转</td><td>音量增大（Volume Up）</td></tr>
+          <tr><td>逆时针旋转</td><td>音量减小（Volume Down）</td></tr>
+          <tr><td>按下</td><td>静音（Mute）</td></tr>
+          <tr><td>旋钮帽</td><td>磁吸式帽盖（Magnetic cap），可取下</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== RGB ===================== -->
+  <section class="card" id="rgb">
+    <h2><span class="ico">✦</span>RGB 灯效</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44%">快捷键</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>Backspace</kbd></td><td>开启 / 关闭 RGB 背光</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>L</kbd></td><td>切换 LED 灯效（Change LED Effect）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>D</kbd></td><td>切换 RGB 灯效方向（Change RGB direction）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>C</kbd></td><td>切换 LED 颜色（Change LED colour）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>↑</kbd></td><td>提高亮度（Increase Brightness）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>↓</kbd></td><td>降低亮度（Decrease Brightness）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>→</kbd></td><td>加快 RGB 速度（Speed up RGB）</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>←</kbd></td><td>减慢 RGB 速度（Speed down RGB）</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== Win/Mac ===================== -->
+  <section class="card" id="system">
+    <h2><span class="ico">⌘</span>Windows / Mac 模式</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:44%">快捷键</th><th>功能</th></tr></thead>
+        <tbody>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>W</kbd></td><td>切换到 Windows 模式</td></tr>
+          <tr><td><kbd>Fn</kbd><span class="plus">+</span><kbd>M</kbd></td><td>切换到 Mac 模式</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Mac 模式下，修饰键按 Mac 习惯排列（Command / Option），F 区默认直接输出媒体与系统快捷键（见下方对照表）。</p>
+  </section>
+
+  <!-- ===================== 指示灯/开关 ===================== -->
+  <section class="card" id="indicator">
+    <h2><span class="ico">◈</span>指示灯、小键盘与锁定开关</h2>
+
+    <h3 class="sub">指示灯（右侧）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th style="width:32%">标识</th><th>含义</th></tr></thead>
+        <tbody>
+          <tr><td>Ⓐ / CapsLock</td><td>大写锁定</td></tr>
+          <tr><td>✦ 蓝牙图标（Wireless）</td><td>无线连接 / 配对状态指示</td></tr>
+          <tr><td>⚡ 闪电（Charging）</td><td>充电状态指示</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">恢复出厂设置</h3>
+    <p>长按 <span class="combo"><kbd>L Ctrl</kbd><span class="plus">+</span><kbd>L Alt</kbd><span class="plus">+</span><kbd>Esc</kbd></span> <b>3 秒</b>，重置为出厂模式（Restore to Factory）。</p>
+
+    <h3 class="sub">小键盘开关（Num）</h3>
+    <p><kbd>Fn</kbd><span class="plus">+</span><kbd>÷</kbd> 用于开关数字小键盘；<kbd>÷</kbd> 键白灯亮 / 灭表示当前状态。</p>
+    <div class="warn">说明书原文此处印为「÷ 白灯亮 → Num 关；÷ 白灯灭 → Num 关」，第二行疑似原文笔误（通常应为「Num 开」）。以实物实际表现为准。</div>
+
+    <h3 class="sub">Win 键锁定（Win Lock）</h3>
+    <p><kbd>Fn</kbd><span class="plus">+</span><kbd>Win</kbd>：白灯亮 → 锁定 Win 键（Win Lock），白灯灭 → 解锁（Win unlock）。<span class="muted">仅 Windows 模式下有效。</span></p>
+  </section>
+
+  <!-- ===================== F1–F12 ===================== -->
+  <section class="card" id="func">
+    <h2><span class="ico">F</span>F1–F12 功能键对照</h2>
+    <p class="muted">下表为出厂默认映射：Windows 模式下用 <kbd>Fn</kbd>+<kbd>F1</kbd>…<kbd>F12</kbd> 触发媒体/快捷功能；Mac 模式下直接按 <kbd>F1</kbd>…<kbd>F12</kbd> 即可触发。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Windows 组合键</th><th>Windows 功能</th>
+            <th>Mac 按键</th><th>Mac 功能</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F1</kbd></td><td>增大屏幕亮度</td><td class="nowrap"><kbd>F1</kbd></td><td>增大屏幕亮度</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F2</kbd></td><td>减小屏幕亮度</td><td class="nowrap"><kbd>F2</kbd></td><td>减小屏幕亮度</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F3</kbd></td><td>Win + Tab（任务视图）</td><td class="nowrap"><kbd>F3</kbd></td><td>调度中心（Mission Control）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F4</kbd></td><td>Win + E（打开文件资源管理器）</td><td class="nowrap"><kbd>F4</kbd></td><td>唤起 Siri（Call for Siri）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F5</kbd></td><td>邮件（Mail）</td><td class="nowrap"><kbd>F5</kbd></td><td>无</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F6</kbd></td><td>主页（Homepage）</td><td class="nowrap"><kbd>F6</kbd></td><td>无</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F7</kbd></td><td>上一曲（Backwards）</td><td class="nowrap"><kbd>F7</kbd></td><td>上一曲（Backwards）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F8</kbd></td><td>播放 / 暂停（Play/Pause）</td><td class="nowrap"><kbd>F8</kbd></td><td>播放 / 暂停（Play/Pause）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F9</kbd></td><td>下一曲（Forwards）</td><td class="nowrap"><kbd>F9</kbd></td><td>下一曲（Forwards）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F10</kbd></td><td>静音（Mute）</td><td class="nowrap"><kbd>F10</kbd></td><td>静音（Mute）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F11</kbd></td><td>音量增大（Volume up）</td><td class="nowrap"><kbd>F11</kbd></td><td>音量增大（Volume up）</td></tr>
+          <tr><td class="nowrap"><kbd>Fn</kbd>+<kbd>F12</kbd></td><td>音量减小（Volume down）</td><td class="nowrap"><kbd>F12</kbd></td><td>音量减小（Volume down）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">在 Mac 模式下，按住 <kbd>Fn</kbd> 再按 F 区，输出的是标准 <kbd>F1</kbd>–<kbd>F12</kbd> 键值（即与上表 Mac 列相反的那一层）。Windows 模式下 F 区直接按为标准的 <kbd>F1</kbd>–<kbd>F12</kbd>。</div>
+  </section>
+
+  <!-- ===================== 规格 ===================== -->
+  <section class="card" id="spec">
+    <h2><span class="ico">▤</span>规格参数</h2>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th style="width:32%">品牌 / 型号</th><td>Dukharo（杜卡洛）/ VN96</td></tr>
+          <tr><th>按键数 / 布局</th><td>96 键，96% 布局（含数字小键盘）</td></tr>
+          <tr><th>连接方式</th><td>USB-C 有线 / 蓝牙 5.0（3 通道）/ 2.4GHz 无线</td></tr>
+          <tr><th>背光</th><td>RGB，南向 LED</td></tr>
+          <tr><th>结构</th><td>Gasket 垫片结构</td></tr>
+          <tr><th>旋钮</th><td>CNC 加工金属旋钮（磁吸帽）</td></tr>
+          <tr><th>电池</th><td>6000 mAh</td></tr>
+          <tr><th>消音</th><td>吸音泡棉 + 硅胶垫</td></tr>
+          <tr><th>轴体支持</th><td>热插拔轴座，兼容 3 脚 / 5 脚轴</td></tr>
+          <tr><th>其他</th><td>全键无冲（Full Key Anti-ghosting）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">规格来自 WhatGeek 产品页。</p>
+  </section>
+
+  <!-- ===================== 驱动修改版配合 ===================== -->
+  <section class="card" id="driver">
+    <h2><span class="ico">⚙</span>与 Dukharo Driver 修改版的配合</h2>
+    <p>本仓库的 macOS 驱动修改版在驱动「主要设置」页底部加入了「<b>F1–F12 功能键布局 [Mac 模式]</b>」卡片，用于改写 F 区 12 个键在键盘硬件矩阵中的映射：</p>
+    <ul class="clean">
+      <li><b>标准功能键</b>：Mac 模式下直接按 F1–F12 输出标准 F1–F12；按住 <kbd>Fn</kbd> 再按 F 区输出媒体 / 快捷功能。</li>
+      <li><b>原厂布局</b>：恢复本说明书中的出厂默认（直接按 F 区为媒体 / 快捷功能，<kbd>Fn</kbd>+F 输出 F1–F12）。</li>
+    </ul>
+    <div class="note">布局直接保存在键盘硬件中，驱动关闭后仍然有效。<br>若执行了本说明书中的「恢复出厂」（长按 <kbd>L Ctrl</kbd>+<kbd>L Alt</kbd>+<kbd>Esc</kbd> 3 秒），F 区会回到原厂布局，需要重新在驱动卡片里点一次「标准功能键」。</div>
+  </section>
+
+  <!-- ===================== 来源 ===================== -->
+  <section class="card" id="source">
+    <h2><span class="ico">§</span>来源与说明</h2>
+    <ul class="sources">
+      <li><b>说明书原文（图片版，英文）</b>：WhatGeek 提供的《Dukharo VN96 User Manual》，由官方渠道提供、上传于 Google Drive（2023-01-31）。<br>
+        <a href="https://drive.google.com/file/d/1UrPUNtaFQcsx1Kfha9QqJDqbclO2L2u_/view?usp=sharing" target="_blank" rel="noopener">https://drive.google.com/file/d/1UrPUNtaFQcsx1Kfha9QqJDqbclO2L2u_/view?usp=sharing</a></li>
+      <li><b>说明书下载汇总页</b>：<a href="https://www.whatgeek.com/pages/manuals-downloads" target="_blank" rel="noopener">https://www.whatgeek.com/pages/manuals-downloads</a></li>
+      <li><b>规格来源（产品页）</b>：<a href="https://www.whatgeek.com/products/dukharo-vn96-gasket-mechanical-keyboard" target="_blank" rel="noopener">https://www.whatgeek.com/products/dukharo-vn96-gasket-mechanical-keyboard</a></li>
+      <li><b>另一份同款说明书页面（Manuals+，英文）</b>：<a href="https://manuals.plus/dukharo/dukharo-vn96-mechanical-keyboard-user-manual" target="_blank" rel="noopener">https://manuals.plus/dukharo/dukharo-vn96-mechanical-keyboard-user-manual</a></li>
+    </ul>
+    <p class="muted" style="margin-top:12px">本页为对上述官方说明书图片的中文整理，便于快速查阅；文字与图片原意如有出入，以官方原版说明书及键盘实际表现为准。说明书版权归杜卡洛（Dukharo）所有。</p>
+  </section>
+
+  <footer>
+    由 <a href="https://github.com/PretttyC/dukharo-vn96-mac-driver">dukharo-vn96-mac-driver</a> 仓库整理维护 · 单文件 HTML，无外部依赖
+  </footer>
+
+</div>
+</body>
+</html>

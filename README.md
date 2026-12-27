@@ -9,6 +9,8 @@
 
 ![标准功能键布局](./screenshots/fnkey-ui-standard.webp)
 
+📖 **键盘说明书**：[`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html) — 根据官方英文说明书整理的中文摘要（单文件 HTML，下载后用浏览器打开即可），包含全部 Fn 组合键、F1–F12 功能对照、旋钮、指示灯与规格参数。
+
 ## 功能
 
 ### 1. 驱动连接修复
@@ -60,6 +62,7 @@
 
 ## 仓库内容
 
+- [`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html) — 杜卡洛 VN96 键盘说明书（中文摘要，单文件 HTML）；
 - [`patches/fnkey-toggle.js`](./patches/fnkey-toggle.js) — 界面卡片与键盘 F 区矩阵读写逻辑；
 - [`patches/vn96_pb.js`](./patches/vn96_pb.js) — 驱动使用的 protobuf 生成模块副本；
 - [`patches/index.html.patch`](./patches/index.html.patch) — 在驱动 `index.html` 中加载 `fnkey-toggle.js` 的补丁；
@@ -68,6 +71,23 @@
 - [`screenshots/`](./screenshots) — 修改版界面截图；
 - [`INSTALL-zh-CN.txt`](./INSTALL-zh-CN.txt) — 安装说明；
 - [`SHA256SUMS.txt`](./SHA256SUMS.txt) — 安装包与说明文件的 SHA-256 校验值。
+
+## 键盘说明书与常用快捷键
+
+完整说明书见 [`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html)（单文件 HTML，无外部依赖）。常用快捷键（原厂默认）：
+
+| 快捷键 | 功能 |
+| --- | --- |
+| `Fn + 1` / `2` / `3` | 切换 3 个蓝牙通道；长按 3 秒进入蓝牙配对 |
+| `Fn + 4` | 进入 2.4G 模式；长按 3 秒进入 2.4G 对码 |
+| `Fn + 5` | 进入有线模式 |
+| `Fn + M` / `Fn + W` | 切换 Mac / Windows 模式 |
+| `Fn + Backspace` | 开 / 关 RGB 背光 |
+| `Fn + ↑` / `↓` / `←` / `→` | 亮度加 / 减，灯光速度加 / 减 |
+| 旋钮 | 旋转调节音量，按下静音 |
+| 长按 `L Ctrl + L Alt + Esc` 3 秒 | 恢复出厂设置 |
+
+> 恢复出厂后 F 区会回到原厂布局；如需「标准功能键」布局，请在驱动卡片里重新点一次。
 
 ## 卸载与回滚
 
