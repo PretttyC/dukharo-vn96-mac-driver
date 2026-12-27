@@ -9,7 +9,7 @@
 
 ![标准功能键布局](./screenshots/fnkey-ui-standard.webp)
 
-📖 **键盘说明书**：[`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html) — 根据官方英文说明书整理的中文摘要（单文件 HTML，下载后用浏览器打开即可），包含全部 Fn 组合键、F1–F12 功能对照、旋钮、指示灯与规格参数。
+📖 **键盘说明书（在线阅读）**：[杜卡洛 VN96 使用说明书 · 中文摘要](https://pretttyc.github.io/dukharo-vn96-mac-driver/vn96-manual.zh-CN.html) · 源文件 [`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html) — 根据官方英文说明书整理的中文摘要（单文件 HTML，无外部依赖），包含全部 Fn 组合键、F1–F12 功能对照、旋钮、指示灯与规格参数。
 
 ## 功能
 
@@ -74,7 +74,7 @@
 
 ## 键盘说明书与常用快捷键
 
-完整说明书见 [`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html)（单文件 HTML，无外部依赖）。常用快捷键（原厂默认）：
+完整说明书见 [杜卡洛 VN96 使用说明书（中文摘要）](https://pretttyc.github.io/dukharo-vn96-mac-driver/vn96-manual.zh-CN.html)（单文件 HTML，无外部依赖；源文件 [`docs/vn96-manual.zh-CN.html`](./docs/vn96-manual.zh-CN.html)）。常用快捷键（原厂默认）：
 
 | 快捷键 | 功能 |
 | --- | --- |
